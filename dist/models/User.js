@@ -1,0 +1,18 @@
+import { Schema, model } from 'mongoose';
+const UserSchema = new Schema({
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+        trim: true,
+        lowercase: true
+    },
+    isVerified: {
+        type: Boolean,
+        default: false
+    }
+}, {
+    timestamps: true
+});
+const User = model('User', UserSchema);
+export default User;
